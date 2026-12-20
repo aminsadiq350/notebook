@@ -21,6 +21,9 @@ export async function loadPdf(data: ArrayBuffer): Promise<pdfjsLib.PDFDocumentPr
 	return pdfjsLib.getDocument({
 		data: data.slice(0),
 		standardFontDataUrl: STANDARD_FONT_DATA_URL,
+		// PDF.js 3 can be made to run script from a crafted font (CVE-2024-4367).
+		// Turning eval off closes that path.
+		isEvalSupported: false,
 	}).promise
 }
 

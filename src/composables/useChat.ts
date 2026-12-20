@@ -155,9 +155,9 @@ async function send(text: string): Promise<void> {
 
 		const isGemini = provider.value === 'gemini'
 		const url = isGemini
-			? geminiUrl(model.value || 'gemini-2.5-flash', apiKey.value)
+			? geminiUrl(model.value || 'gemini-2.5-flash')
 			: OPENROUTER_URL
-		const headers = isGemini ? geminiHeaders() : openRouterHeaders(apiKey.value)
+		const headers = isGemini ? geminiHeaders(apiKey.value) : openRouterHeaders(apiKey.value)
 
 		const res = await fetch(url, {
 			method: 'POST',

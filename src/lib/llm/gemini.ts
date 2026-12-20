@@ -1,9 +1,10 @@
-export function geminiUrl(model: string, apiKey: string): string {
+export function geminiUrl(model: string): string {
 	return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
 		model,
-	)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
+	)}:streamGenerateContent?alt=sse`
 }
 
-export function geminiHeaders(): HeadersInit {
-	return { 'Content-Type': 'application/json' }
+/** The key goes in a header because URLs end up in logs and browser tooling. */
+export function geminiHeaders(apiKey: string): HeadersInit {
+	return { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
 }
